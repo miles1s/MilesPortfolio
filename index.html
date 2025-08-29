@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emeka — Front‑End Developer</title>
+  <meta name="description" content="Responsive single‑file portfolio with pure HTML + CSS animations." />
+  <style>
+    :root{
+      --bg:#0b0b10;
+      --bg-soft:#11121a;
+      --card:#141622;
+      --text:#e9ecf1;
+      --muted:#a8b0c2;
+      --brand:#7c5cff;
+      --brand-2:#00e5ff;
+      --accent:#22d3ee;
+      --ring: 0 0 0 2px rgba(124,92,255,.35), 0 0 40px rgba(124,92,255,.15);
+      --radius:22px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.05);
+    }*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text); background: radial-gradient(1200px 700px at 10% -10%, rgba(124,92,255,.25), transparent 40%), radial-gradient(1000px 600px at 110% 10%, rgba(0,229,255,.18), transparent 40%), var(--bg);
+  overflow-x:hidden;
+}
+
+/* --- Global layout --- */
+.container{width:min(1100px, 92vw); margin:0 auto}
+section{padding:80px 0}
+h1,h2,h3{line-height:1.15; margin:0 0 10px}
+h2{font-size:clamp(28px, 4vw, 40px)}
+p{margin:0 0 14px; color:var(--muted)}
+a{color:inherit; text-decoration:none}
+.btn{display:inline-block; padding:14px 20px; border-radius:14px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#0b0b10; font-weight:700; letter-spacing:.2px; box-shadow:0 12px 30px rgba(124,92,255,.25); transform:translateY(0); transition:.25s ease}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn.ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.12)}
+
+/* --- Subtle float glows --- */
+.glow{position:fixed; inset:auto; width:420px; height:420px; border-radius:50%; filter:blur(60px); opacity:.18; z-index:-1}
+.g1{background:#7c5cff; top:-120px; left:-120px; animation: drift 20s ease-in-out infinite alternate}
+.g2{background:#00e5ff; bottom:-140px; right:-140px; animation: drift 26s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.1)}}
+
+/* --- Navbar --- */
+header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.1) blur(8px); background:rgba(11,11,16,.55); border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 0}
+.logo{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.4px}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow:0 0 24px rgba(124,92,255,.6)}
+
+/* Mobile menu (checkbox hack, no JS) */
+#menu-toggle{display:none}
+.menu{display:flex; gap:22px; align-items:center}
+.menu a{padding:8px 10px; border-radius:12px; color:var(--muted)}
+.menu a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+.hamb{display:none; padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.12)}
+
+@media (max-width:860px){
+  .hamb{display:inline-flex}
+  .menu{position:fixed; inset:64px 16px auto; flex-direction:column; background:var(--bg-soft); border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow); border-radius:16px; padding:16px; transform:translateY(-20px); opacity:0; pointer-events:none; transition:.25s ease}
+  #menu-toggle:checked ~ nav .menu{transform:none; opacity:1; pointer-events:auto}
+}
+
+/* --- Hero --- */
+.hero{display:grid; grid-template-columns: 1.1fr .9fr; gap:40px; align-items:center; padding:100px 0 60px}
+.tag{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.12); color:var(--muted)}
+.tag .spark{width:8px;height:8px;border-radius:50%;background:var(--accent); box-shadow:0 0 16px var(--accent)}
+.hero h1{font-size: clamp(40px, 7vw, 64px); letter-spacing:.4px}
+.sub{font-size:18px}
+.cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+.pfp{justify-self:center; width:min(360px, 75vw); aspect-ratio:1; border-radius:26px; background:radial-gradient(120% 120% at 0% 0%, rgba(124,92,255,.35), transparent 35%), radial-gradient(120% 120% at 100% 100%, rgba(0,229,255,.25), transparent 35%), url(''); background-color:var(--card); box-shadow:var(--shadow); position:relative; overflow:hidden}
+.pfp::after{content:""; position:absolute; inset:0; background:conic-gradient(from 180deg at 50% 50%, transparent, rgba(255,255,255,.06), transparent 60%); mix-blend:overlay; animation:spin 20s linear infinite}
+.pfp .initials{position:absolute; inset:0; display:grid; place-items:center; font-weight:900; font-size:64px; color:#ffffff14; letter-spacing:6px}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* --- Skills --- */
+.grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:18px}
+.card{grid-column: span 4; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; position:relative; overflow:hidden}
+.card::before{content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background:linear-gradient(135deg, rgba(124,92,255,.4), rgba(0,229,255,.4)); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude}
+.skill{margin-top:12px}
+.bar{height:10px; border-radius:999px; background:#1b2030; position:relative; overflow:hidden}
+.bar span{position:absolute; inset:0; width:var(--val); background:linear-gradient(90deg, var(--brand), var(--brand-2)); box-shadow:0 6px 24px rgba(124,92,255,.4); border-radius:inherit}
+
+@media(max-width:980px){.card{grid-column: span 6}}
+@media(max-width:640px){.hero{grid-template-columns:1fr; text-align:center} .pfp{order:-1} .card{grid-column: span 12}}
+
+/* --- Projects --- */
+.projects .project{grid-column: span 6; display:grid; gap:14px; padding:18px; border-radius:22px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow); transition:transform .25s ease, box-shadow .25s ease}
+.projects .thumb{border-radius:16px; aspect-ratio:16/9; background:linear-gradient(135deg, rgba(124,92,255,.35), rgba(0,229,255,.25)); display:grid; place-items:center; color:#0b0b10; font-weight:800; letter-spacing:.5px}
+.projects .project:hover{transform:translateY(-4px); box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+/* --- Timeline --- */
+.timeline{position:relative; margin-top:6px}
+.timeline::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:linear-gradient(var(--brand), transparent)}
+.timeline li{list-style:none; margin:18px 0 18px 28px; padding:12px 14px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:14px; position:relative}
+.timeline li::before{content:""; position:absolute; width:12px;height:12px;border-radius:50%; left:-22px; top:16px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow:0 0 10px rgba(124,92,255,.8)}
+
+/* --- Contact --- */
+.contact{display:grid; grid-template-columns: 1fr 1fr; gap:20px}
+.contact .panel{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:20px}
+.contact a.link{display:inline-flex; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; border:1px dashed rgba(255,255,255,.15)}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+
+/* --- Reveal animation --- */
+.reveal{opacity:0; transform:translateY(14px); animation:reveal .7s ease forwards}
+.delay-1{animation-delay:.08s} .delay-2{animation-delay:.18s} .delay-3{animation-delay:.28s}
+@keyframes reveal{to{opacity:1; transform:none}}
+
+footer{padding:30px 0 60px; color:var(--muted); text-align:center}
+
+  </style>
+</head>
+<body>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>  <!-- Sticky Header / Nav -->  <header>
+    <div class="container nav">
+      <label class="logo"><span class="dot"></span> Emeka <span style="opacity:.55">/</span> Front‑End</label>
+      <input type="checkbox" id="menu-toggle" aria-label="Open menu" />
+      <nav>
+        <label for="menu-toggle" class="hamb" aria-hidden="true">☰</label>
+        <div class="menu">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>  <!-- Hero -->  <section class="hero container">
+    <div>
+      <span class="tag reveal"><span class="spark"></span> Available for remote work</span>
+      <h1 class="reveal delay-1">Hi, I’m Emeka.<br> I build clean, fast <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">web interfaces</span>.</h1>
+      <p class="sub reveal delay-2">Front‑end developer focused on responsive UI, accessibility and pixel‑perfect HTML/CSS. I turn ideas into sleek, performant websites.</p>
+      <div class="cta reveal delay-3">
+        <a class="btn" href="#projects">View Projects</a>
+        <a class="btn ghost" href="mailto:hello@example.com">Email Me</a>
+      </div>
+    </div><!-- Placeholder visual / avatar card with initials -->
+<div class="pfp reveal delay-2" aria-hidden="true">
+  <div class="initials">EI</div>
+</div>
+
+  </section>  <!-- About -->  <section id="about">
+    <div class="container">
+      <h2 class="reveal">About</h2>
+      <p class="reveal delay-1">I craft modern, accessible, mobile‑first websites using semantic HTML and expressive, maintainable CSS. I love subtle motion, glassy cards and clean typography. My goal is simple: deliver interfaces that feel premium and load fast on any device.</p>
+    </div>
+  </section>  <!-- Skills -->  <section id="skills">
+    <div class="container">
+      <h2 class="reveal">Core Skills</h2>
+      <div class="grid" style="margin-top:18px">
+        <article class="card reveal">
+          <h3>HTML5 & Accessibility</h3>
+          <p>Semantic structure, ARIA, SEO‑ready markup.</p>
+          <div class="skill"><small>Proficiency</small><div class="bar" style="--val:96%"><span></span></div></div>
+        </article>
+        <article class="card reveal delay-1">
+          <h3>CSS3 & Animations</h3>
+          <p>Flexbox, Grid, transitions, keyframes, theming.</p>
+          <div class="skill"><small>Proficiency</small><div class="bar" style="--val:94%"><span></span></div></div>
+        </article>
+        <article class="card reveal delay-2">
+          <h3>Responsive Design</h3>
+          <p>Mobile‑first layouts, fluid typography & media queries.</p>
+          <div class="skill"><small>Proficiency</small><div class="bar" style="--val:92%"><span></span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>  <!-- Projects -->  <section id="projects" class="projects">
+    <div class="container">
+      <h2 class="reveal">Featured Projects</h2>
+      <div class="grid" style="margin-top:18px">
+        <a class="project reveal" href="#" target="_blank" rel="noreferrer">
+          <div class="thumb">Landing Page UI</div>
+          <div>
+            <h3>Fintech Landing</h3>
+            <p>A premium, glass‑morphism hero with animated accents and responsive grid sections.
+            </p>
+          </div>
+        </a>
+        <a class="project reveal delay-1" href="#" target="_blank" rel="noreferrer">
+          <div class="thumb">Dashboard</div>
+          <div>
+            <h3>Analytics Dashboard</h3>
+            <p>Accessible table styles and cards with smooth hover states and elevation.</p>
+          </div>
+        </a>
+        <a class="project reveal delay-2" href="#" target="_blank" rel="noreferrer">
+          <div class="thumb">Portfolio</div>
+          <div>
+            <h3>Agency Portfolio</h3>
+            <p>Minimal typography, reveal animations and elegant project grid.</p>
+          </div>
+        </a>
+        <a class="project reveal delay-3" href="#" target="_blank" rel="noreferrer">
+          <div class="thumb">E‑commerce</div>
+          <div>
+            <h3>Storefront Concept</h3>
+            <p>Card hover parallax, focus rings and fluid product layout with pure CSS.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>  <!-- Experience / Timeline -->  <section id="experience">
+    <div class="container">
+      <h2 class="reveal">Experience</h2>
+      <ul class="timeline">
+        <li class="reveal"><strong>Front‑End Freelancer</strong> — Built landing pages and portfolios for small businesses in Nigeria. Improved Lighthouse performance to 90+.
+        </li>
+        <li class="reveal delay-1"><strong>HTML/CSS Tutor</strong> — Guided beginners on semantic HTML, layout with Flexbox/Grid and responsive design.
+        </li>
+        <li class="reveal delay-2"><strong>Open‑source contributions</strong> — Fixed CSS bugs and improved docs styling on community projects.
+        </li>
+      </ul>
+    </div>
+  </section>  <!-- Contact -->  <section id="contact">
+    <div class="container contact">
+      <div class="panel reveal">
+        <h2>Let’s work</h2>
+        <p>Have a project or idea? I can turn your wireframe or brief into a polished, responsive site.</p>
+        <p><a class="link" href="mailto:hello@example.com">📧 hello@example.com</a></p>
+      </div>
+      <div class="panel reveal delay-1">
+        <h2>Quick Facts</h2>
+        <p>• Based in Nigeria • Available GMT+1 • Fast turn‑around • Clean hand‑coded templates</p>
+        <p>• Tech: HTML, CSS, a pinch of JS when needed</p>
+      </div>
+    </div>
+  </section>  <footer>
+    © <span id="year"></span> Emeka. Built with pure HTML + CSS.
+  </footer>  <script>
+    // tiny enhancement: auto year (optional; remove if you want 100% no‑JS)
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script></body>
+</html>
